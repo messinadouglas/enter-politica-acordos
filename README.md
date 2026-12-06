@@ -2,7 +2,20 @@
 
 Solução individual de **Douglas Messina** para o desafio *Enter AI Challenge* (Hackathon UFMG 2026): decidir, em processos de empréstimo não reconhecido, quando o banco deve propor acordo, quanto oferecer e como monitorar se a política funciona.
 
-> 🚧 **Em construção.** A análise está em [`src/analise_politica.ipynb`](src/analise_politica.ipynb). Os dados do desafio não estão neste repositório.
+## A solução em 30 segundos
+
+- **O que decide o caso:** nas 60 mil sentenças, o banco perde 30% dos processos. Sem **Contrato** ou sem **Extrato**, a perda vai a ~80%; com os dois, cai para ~7%. Dossiê e Laudo não mudam o resultado.
+- **Regra para o advogado:** faltou o Contrato **ou** o Extrato → **acordo**. Tem os dois → **defesa**.
+- **Valor do acordo:** 70% da perda esperada (chance de perder × condenação provável), com faixa de negociação de 60% a 80%. A chance vem de uma regressão logística com AUC de 0,92 e bem calibrada.
+- **Impacto:** ~**R$ 3,3 mi/mês** (~14% do custo, ~R$ 40 mi/ano), supondo 50% de aceitação e defesa a R$ 1.500. Varia de R$ 2,0 mi a R$ 4,6 mi conforme a aceitação.
+- **Monitoramento:** aderência por escritório (semanal) e efetividade (aceitação, custo por processo, êxito nas defesas, novas ações), com grupo de controle.
+
+| Arquivo | O que tem |
+|---|---|
+| [`src/politica.py`](src/politica.py) | A política: modelo, regra e valor sugerido |
+| [`src/analise_politica.ipynb`](src/analise_politica.ipynb) | A análise passo a passo, os 2 processos de exemplo e o impacto financeiro |
+
+Os dados do desafio não estão neste repositório (ver `data/README.md`).
 
 ---
 
