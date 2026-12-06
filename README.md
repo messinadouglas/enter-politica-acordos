@@ -14,6 +14,13 @@ Solução individual de **Douglas Messina** para o desafio *Enter AI Challenge* 
 |---|---|
 | [`src/politica.py`](src/politica.py) | A política: modelo, regra e valor sugerido |
 | [`src/analise_politica.ipynb`](src/analise_politica.ipynb) | A análise passo a passo, os 2 processos de exemplo e o impacto financeiro |
+| [`app/index.html`](app/index.html) | App: card de recomendação para o advogado (Seguir/Divergir) e painel de monitoramento para o banco |
+| [`docs/presentation.md`](docs/presentation.md) | Apresentação, arquitetura e roteiro do vídeo |
+| [`SETUP.md`](SETUP.md) | Como instalar e rodar |
+
+**Rodar o app:** `python3 -m http.server 8767 --directory app` e abra http://localhost:8767. O painel usa decisões simuladas.
+
+**Vídeo demo:** *(link a adicionar)*
 
 Os dados do desafio não estão neste repositório (ver `data/README.md`).
 

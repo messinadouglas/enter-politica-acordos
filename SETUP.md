@@ -1,51 +1,68 @@
-# Setup e Execução
-
-> Preencha este arquivo com as instruções específicas da sua solução.
-
----
+# Setup e execução
 
 ## Pré-requisitos
-
-Liste aqui as dependências necessárias para rodar a solução:
-
-- [ ] ...
-- [ ] ...
-
-## Variáveis de Ambiente
-
-Crie um arquivo `.env` na raiz do projeto com as variáveis necessárias:
-
-```env
-# Exemplo — adapte conforme sua solução
-OPENAI_API_KEY=sua_chave_aqui
-```
-
-> **Nunca commite o arquivo `.env` com credenciais reais.**  
-> Um arquivo `.env.example` com as variáveis (sem valores) já está incluído neste repo.
+- Python 3.10 ou mais novo.
+- Um navegador, para o app (`app/`). O app é HTML e JavaScript puro: não precisa de servidor de aplicação nem de chave de API.
+- Não há variáveis de ambiente nem `.env`: a solução não chama nenhum serviço externo.
 
 ## Instalação
-
 ```bash
-# Descreva aqui os passos de instalação
-```
-
-## Execução
-
-```bash
-# Descreva aqui como rodar a solução
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
 ## Dados
+Coloque os arquivos do desafio em `data/` (ver [`data/README.md`](data/README.md)):
+- `data/sentencas.csv`: as 60 mil sentenças.
+- `data/processos_exemplo/`: os 2 processos de exemplo.
 
-Coloque os arquivos de dados fornecidos na pasta `data/`. Consulte [`data/README.md`](./data/README.md) para instruções detalhadas.
+Eles **não** estão no repositório, de propósito.
 
-## Estrutura do Projeto
+## Execução
 
+**1. Análise e política (notebook)**
+```bash
+jupyter notebook src/analise_politica.ipynb
 ```
-├── src/          # código-fonte
-├── data/         # dados (não versionados — ver .gitignore)
-├── docs/         # apresentação e documentação
-├── .env.example  # variáveis de ambiente necessárias
-├── SETUP.md      # este arquivo
-└── README.md     # descrição do desafio
+O notebook roda as partes A a D: leitura dos dados, treino e validação do modelo (70/30), regra de acordo, os 2 processos de exemplo, impacto financeiro e sensibilidade.
+
+**2. Usar a política em código**
+```python
+import pandas as pd
+from src import politica as P   # ou rode de dentro de src/
+df = P.carregar("data/sentencas.csv")
+pol = P.Politica.treinar(df)
+pol.recomendar({"Contrato": 0, "Extrato": 0, "Comprovante de crédito": 1, "Dossiê": 0,
+                "Demonstrativo de evolução da dívida": 1, "Laudo referenciado": 1,
+                "Sub-assunto": "Golpe", "UF": "AM", "Valor da causa": 25000})
+```
+
+**3. App do advogado e painel do banco**
+```bash
+python src/exportar_app.py          # gera app/modelo.json e app/monitoramento_simulado.json
+python3 -m http.server 8767 --directory app
+```
+Abra http://localhost:8767. Os JSON já estão versionados, então o passo de exportar só é necessário se a política mudar.
+
+- `app/modelo.json` tem só os coeficientes do modelo e os parâmetros da política, sem nenhum dado de processo.
+- `app/monitoramento_simulado.json` tem 3 mil decisões **simuladas** de 4 escritórios, só para demonstrar o painel.
+
+## Estrutura do projeto
+```
+├── app/                         # app do advogado + painel do banco (HTML/JS)
+│   ├── index.html
+│   ├── modelo.json              # coeficientes exportados
+│   └── monitoramento_simulado.json
+├── src/
+│   ├── politica.py              # a política: modelo, regra e valor
+│   ├── analise_politica.ipynb   # análise passo a passo
+│   └── exportar_app.py          # gera os JSON do app
+├── docs/
+│   ├── presentation.md          # apresentação (até 15 min)
+│   ├── arquitetura.md           # como as peças se ligam
+│   └── roteiro_video.md         # roteiro do vídeo de 2 min
+├── data/                        # dados (não versionados)
+├── requirements.txt
+└── SETUP.md
 ```

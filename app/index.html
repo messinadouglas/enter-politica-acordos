@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de acordos · Banco UFMG</title>
+<style>
+  :root { --bg:#f4f5f7; --card:#fff; --tx:#16181d; --mut:#6b7280; --ln:#e5e7eb; --acc:#4f46e5;
+          --ok:#059669; --okbg:#ecfdf5; --warn:#d97706; --warnbg:#fffbeb; --bad:#dc2626; --badbg:#fef2f2; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--tx); font-size:14px; }
+  header { background:#111827; color:#fff; padding:16px 24px; display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
+  header h1 { font-size:17px; margin:0; font-weight:700; }
+  header .sub { color:#9ca3af; font-size:12px; }
+  nav { margin-left:auto; display:flex; gap:4px; }
+  nav button { background:transparent; color:#d1d5db; border:0; padding:8px 14px; border-radius:8px; font-size:14px; cursor:pointer; }
+  nav button.on { background:#374151; color:#fff; }
+  main { max-width:1100px; margin:0 auto; padding:24px; }
+  .grid { display:grid; grid-template-columns: 360px 1fr; gap:20px; }
+  @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--ln); border-radius:12px; padding:18px; }
+  .card h2 { font-size:15px; margin:0 0 12px; }
+  label { display:block; font-size:12px; color:var(--mut); margin:10px 0 4px; }
+  input[type=text], input[type=number], select { width:100%; padding:8px 10px; border:1px solid var(--ln); border-radius:8px; font-size:14px; background:#fff; }
+  .docs label { display:flex; align-items:center; gap:8px; color:var(--tx); font-size:14px; margin:6px 0; }
+  .docs .peso { margin-left:auto; font-size:11px; color:var(--mut); }
+  .exemplos { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .btn { border:1px solid var(--ln); background:#fff; border-radius:8px; padding:8px 12px; font-size:13px; cursor:pointer; }
+  .btn.pri { background:var(--acc); color:#fff; border-color:var(--acc); }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .selo { display:inline-block; font-weight:800; letter-spacing:.04em; padding:6px 14px; border-radius:999px; font-size:15px; }
+  .selo.acordo { background:var(--warnbg); color:var(--warn); }
+  .selo.defesa { background:var(--okbg); color:var(--ok); }
+  .motivo { font-size:15px; margin:12px 0; }
+  .kv { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:16px 0; }
+  .kv div { background:var(--bg); border-radius:10px; padding:12px; }
+  .kv b { display:block; font-size:20px; margin-top:4px; font-variant-numeric:tabular-nums; }
+  .kv span { font-size:12px; color:var(--mut); }
+  .acoes { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px; }
+  .nota { font-size:12px; color:var(--mut); margin-top:12px; line-height:1.5; }
+  .ok-msg { color:var(--ok); font-size:13px; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:20px; }
+  @media (max-width:860px) { .kpis { grid-template-columns:repeat(2,1fr); } }
+  .kpi span { font-size:12px; color:var(--mut); }
+  .kpi b { display:block; font-size:24px; margin:4px 0; font-variant-numeric:tabular-nums; }
+  .kpi small { font-size:12px; }
+  .up { color:var(--ok); } .down { color:var(--bad); }
+  .dois { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:20px; }
+  @media (max-width:860px) { .dois { grid-template-columns:1fr; } }
+  .barra { display:grid; grid-template-columns:110px 1fr 52px; align-items:center; gap:10px; margin:10px 0; font-size:13px; }
+  .trilho { background:var(--bg); border-radius:6px; height:14px; position:relative; }
+  .enche { height:100%; border-radius:6px; }
+  .meta { position:absolute; top:-4px; bottom:-4px; width:2px; background:var(--tx); opacity:.5; }
+  .alerta { background:var(--badbg); color:var(--bad); border-radius:8px; padding:10px 12px; font-size:13px; margin-top:12px; }
+  .aviso { background:var(--warnbg); color:#92400e; border-radius:8px; padding:10px 12px; font-size:13px; margin-bottom:16px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:8px; border-bottom:1px solid var(--ln); font-variant-numeric:tabular-nums; }
+  th { color:var(--mut); font-weight:600; font-size:12px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Política de acordos · Banco UFMG</h1><div class="sub">Empréstimo não reconhecido · recomendação por processo e monitoramento</div></div>
+  <nav><button id="t-adv" class="on">Advogado</button><button id="t-pai">Painel do banco</button></nav>
+</header>
+
+<main>
+<section id="adv">
+  <div class="grid">
+    <div class="card">
+      <h2>Processo</h2>
+      <label for="num">Número do processo</label>
+      <input id="num" type="text" placeholder="0000000-00.0000.0.00.0000">
+      <label for="uf">UF</label><select id="uf"></select>
+      <label for="sub">Sub-assunto</label>
+      <select id="sub"><option>Golpe</option><option>Genérico</option></select>
+      <label for="causa">Valor da causa (R$)</label>
+      <input id="causa" type="number" min="0" step="100" value="15000">
+      <label>Subsídios disponíveis</label>
+      <div class="docs" id="docs"></div>
+      <div class="exemplos">
+        <button class="btn" data-ex="1">Exemplo: São Luís/MA</button>
+        <button class="btn" data-ex="2">Exemplo: Manaus/AM</button>
+      </div>
+    </div>
+
+    <div class="card" id="rec">
+      <h2>Recomendação</h2>
+      <span id="selo" class="selo"></span>
+      <div class="motivo" id="motivo"></div>
+      <div class="kv">
+        <div><span>Chance de o banco perder</span><b id="p"></b></div>
+        <div><span id="lv">Valor sugerido</span><b id="valor"></b></div>
+        <div><span>Custo esperado se defender</span><b id="cdef"></b></div>
+      </div>
+      <div id="faixa" class="nota"></div>
+      <h2 style="margin-top:20px">Sua decisão</h2>
+      <div class="acoes">
+        <button class="btn pri" id="seguir">Seguir a recomendação</button>
+        <button class="btn" id="divergir">Divergir</button>
+        <select id="motivoDiv" class="hidden" style="width:auto">
+          <option value="">Motivo da divergência…</option>
+          <option>Documento juntado depois</option><option>Autor pediu valor maior</option>
+          <option>Orientação do cliente</option><option>Outro</option>
+        </select>
+        <button class="btn hidden" id="confirmaDiv">Registrar</button>
+        <span id="msg" class="ok-msg"></span>
+      </div>
+      <p class="nota">Regra: faltou o <b>Contrato</b> ou o <b>Extrato</b> → acordo; com os dois → defesa. O valor sugerido é 70% da perda esperada (chance de perder × condenação provável, ~71% do valor da causa). As decisões ficam salvas só neste navegador.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pai" class="hidden">
+  <div class="aviso">⚠️ Painel de demonstração com <b>decisões simuladas</b> de 4 escritórios (3 mil processos, set a nov/2026). Mostra como o banco acompanharia a política com dados reais.</div>
+  <div class="kpis">
+    <div class="card kpi"><span>Aderência à política</span><b id="k-ad"></b><small>meta ≥ 90%</small></div>
+    <div class="card kpi"><span>Aceitação dos acordos</span><b id="k-ac"></b><small>premissa do plano: 50%</small></div>
+    <div class="card kpi"><span>Custo médio por processo</span><b id="k-cu"></b><small id="k-cu2"></small></div>
+    <div class="card kpi"><span>Êxito nas defesas</span><b id="k-ex"></b><small>alerta abaixo de 85%</small></div>
+  </div>
+  <div class="dois">
+    <div class="card"><h2>Aderência por escritório</h2><div id="g-esc"></div><div id="a-esc"></div></div>
+    <div class="card"><h2>Custo médio por processo, por mês</h2><div id="g-mes"></div><p class="nota" id="n-mes"></p></div>
+  </div>
+  <div class="dois">
+    <div class="card"><h2>Acordos: valor ofertado × sugerido</h2><table id="t-faixa"></table></div>
+    <div class="card"><h2>Motivos de divergência</h2><div id="g-mot"></div></div>
+  </div>
+</section>
+</main>
+
+<script>
+const DOCS = ["Contrato","Extrato","Comprovante de crédito","Dossiê","Demonstrativo de evolução da dívida","Laudo referenciado"];
+const PESO = {"Contrato":"decisivo","Extrato":"decisivo","Comprovante de crédito":"relevante","Demonstrativo de evolução da dívida":"pouco","Dossiê":"não muda","Laudo referenciado":"não muda"};
+const brl = v => v == null ? "—" : v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const pct = v => (v*100).toLocaleString("pt-BR",{maximumFractionDigits:0}) + "%";
+const $ = id => document.getElementById(id);
+let M = null, atual = null;
+
+async function iniciar() {
+  M = await fetch("modelo.json").then(r => r.json());
+  $("uf").innerHTML = M.ufs.map(u => `<option>${u}</option>`).join("");
+  $("uf").value = "SP";
+  $("docs").innerHTML = DOCS.map((d,i) => `<label><input type="checkbox" id="d${i}" checked> ${d}<span class="peso">${PESO[d]}</span></label>`).join("");
+  document.querySelectorAll("#adv input, #adv select:not(#motivoDiv)").forEach(e => e.addEventListener("input", recomendar));
+  document.querySelectorAll("[data-ex]").forEach(b => b.addEventListener("click", () => exemplo(b.dataset.ex)));
+  recomendar();
+}
+
+function recomendar() {
+  const proc = { uf: $("uf").value, sub: $("sub").value, causa: +$("causa").value || 0 };
+  DOCS.forEach((d,i) => proc[d] = $("d"+i).checked ? 1 : 0);
+  let z = M.intercepto;
+  DOCS.forEach(d => z += (M.coeficientes[d] || 0) * proc[d]);
+  z += M.coeficientes["Sub-assunto_" + proc.sub] || 0;
+  z += M.coeficientes["UF_" + proc.uf] || 0;
+  const p = 1 / (1 + Math.exp(-z));
+  const perda = p * M.razao_condenacao * proc.causa;
+  const faltam = ["Contrato","Extrato"].filter(d => !proc[d]);
+  const acordo = faltam.length > 0;
+  atual = { ...proc, numero: $("num").value, p, decisao: acordo ? "acordo" : "defesa",
+            valor: acordo ? M.fracao_oferta * perda : null };
+  $("selo").textContent = acordo ? "ACORDO" : "DEFESA";
+  $("selo").className = "selo " + atual.decisao;
+  $("motivo").textContent = acordo
+    ? `Falta ${faltam.join(" e ")}. Sem esse documento, o banco perde ${pct(M.linha_de_base.perda_sem_contrato_ou_extrato)} dos casos.`
+    : `Contrato e Extrato presentes. Com os dois, o banco perde só ${pct(M.linha_de_base.perda_com_contrato_e_extrato)} dos casos.`;
+  $("p").textContent = pct(p);
+  $("lv").textContent = acordo ? "Valor sugerido do acordo" : "Valor sugerido";
+  $("valor").textContent = acordo ? brl(atual.valor) : "—";
+  $("cdef").textContent = brl(perda + M.custo_defesa);
+  $("faixa").innerHTML = acordo ? `Faixa de negociação: <b>${brl(M.faixa[0]*perda)}</b> a <b>${brl(M.faixa[1]*perda)}</b>. Acima disso, consulte o banco.` : "";
+  $("msg").textContent = "";
+}
+
+function exemplo(n) {
+  const ex = n === "1"
+    ? { num:"0801234-56.2024.8.10.0001", uf:"MA", sub:"Genérico", causa:20000, docs:[1,1,1,1,1,1] }
+    : { num:"0654321-09.2024.8.04.0001", uf:"AM", sub:"Golpe", causa:25000, docs:[0,0,1,0,1,1] };
+  $("num").value = ex.num; $("uf").value = ex.uf; $("sub").value = ex.sub; $("causa").value = ex.causa;
+  ex.docs.forEach((v,i) => $("d"+i).checked = !!v);
+  recomendar();
+}
+
+function registrar(seguiu, motivo) {
+  const log = JSON.parse(localStorage.getItem("decisoes") || "[]");
+  log.push({ ...atual, seguiu, motivo: motivo || null, quando: new Date().toISOString() });
+  localStorage.setItem("decisoes", JSON.stringify(log));
+  $("msg").textContent = `Decisão registrada (${log.length} neste navegador).`;
+  $("motivoDiv").classList.add("hidden"); $("confirmaDiv").classList.add("hidden");
+}
+$("seguir").onclick = () => registrar(true);
+$("divergir").onclick = () => { $("motivoDiv").classList.remove("hidden"); $("confirmaDiv").classList.remove("hidden"); };
+$("confirmaDiv").onclick = () => { if (!$("motivoDiv").value) { $("msg").textContent = "Escolha um motivo."; return; } registrar(false, $("motivoDiv").value); };
+
+let painelPronto = false;
+async function painel() {
+  if (painelPronto) return; painelPronto = true;
+  const L = await fetch("monitoramento_simulado.json").then(r => r.json());
+  const media = (a, f) => a.reduce((s,x) => s + f(x), 0) / a.length;
+  const acordos = L.filter(x => x.decisao === "acordo");
+  const defesas = L.filter(x => x.aceitou !== true && x.defesa_ganhou !== null);
+  const base = M.linha_de_base.custo_medio_por_processo;
+  const custo = media(L, x => x.custo);
+  $("k-ad").textContent = pct(media(L, x => x.seguiu ? 1 : 0));
+  $("k-ac").textContent = pct(media(acordos, x => x.aceitou ? 1 : 0));
+  $("k-cu").textContent = brl(custo);
+  $("k-cu2").innerHTML = `<span class="${custo < base ? "up" : "down"}">${custo < base ? "▼" : "▲"} ${pct(Math.abs(1 - custo/base))}</span> vs. antes (${brl(base)})`;
+  $("k-ex").textContent = pct(media(defesas, x => x.defesa_ganhou ? 1 : 0));
+
+  const esc = [...new Set(L.map(x => x.escritorio))].sort();
+  const ruins = [];
+  $("g-esc").innerHTML = esc.map(e => {
+    const v = media(L.filter(x => x.escritorio === e), x => x.seguiu ? 1 : 0);
+    if (v < 0.8) ruins.push(e);
+    const cor = v < 0.8 ? "var(--bad)" : v < 0.9 ? "var(--warn)" : "var(--ok)";
+    return `<div class="barra"><span>${e}</span><div class="trilho"><div class="enche" style="width:${v*100}%;background:${cor}"></div><div class="meta" style="left:80%"></div></div><b>${pct(v)}</b></div>`;
+  }).join("") + `<p class="nota">Linha vertical: limite de 80%.</p>`;
+  $("a-esc").innerHTML = ruins.length ? `<div class="alerta">🚨 ${ruins.join(", ")} abaixo de 80% de aderência: agendar conversa e revisar os motivos de divergência.</div>` : "";
+
+  const meses = [...new Set(L.map(x => x.mes))].sort();
+  const vals = meses.map(m => media(L.filter(x => x.mes === m), x => x.custo));
+  const max = Math.max(base, ...vals);
+  $("g-mes").innerHTML = [["Antes", base], ...meses.map((m,i) => [m.slice(5) + "/" + m.slice(0,4), vals[i]])].map(([r,v],i) =>
+    `<div class="barra"><span>${r}</span><div class="trilho"><div class="enche" style="width:${v/max*100}%;background:${i ? "var(--acc)" : "#9ca3af"}"></div></div><b>${(v/1000).toLocaleString("pt-BR",{maximumFractionDigits:1})} mil</b></div>`).join("");
+  $("n-mes").textContent = "Cinza: custo médio por processo antes da política (condenação + defesa).";
+
+  const comV = acordos.filter(x => x.valor_sugerido);
+  const dentro = comV.filter(x => x.valor_ofertado >= 0.6/0.7*x.valor_sugerido && x.valor_ofertado <= 0.8/0.7*x.valor_sugerido);
+  $("t-faixa").innerHTML = `<tr><th>Indicador</th><th>Valor</th></tr>
+    <tr><td>Acordos ofertados</td><td>${acordos.length.toLocaleString("pt-BR")}</td></tr>
+    <tr><td>Dentro da faixa (60% a 80% da perda esperada)</td><td>${pct(dentro.length / comV.length)}</td></tr>
+    <tr><td>Valor ofertado ÷ sugerido (média)</td><td>${media(comV, x => x.valor_ofertado / x.valor_sugerido).toLocaleString("pt-BR",{maximumFractionDigits:2})}×</td></tr>
+    <tr><td>Valor médio pago nos acordos aceitos</td><td>${brl(media(acordos.filter(x => x.aceitou), x => x.valor_ofertado))}</td></tr>`;
+
+  const div = L.filter(x => !x.seguiu), cont = {};
+  div.forEach(x => cont[x.motivo] = (cont[x.motivo] || 0) + 1);
+  const mx = Math.max(...Object.values(cont));
+  $("g-mot").innerHTML = Object.entries(cont).sort((a,b) => b[1]-a[1]).map(([m,n]) =>
+    `<div class="barra" style="grid-template-columns:170px 1fr 40px"><span>${m}</span><div class="trilho"><div class="enche" style="width:${n/mx*100}%;background:var(--acc)"></div></div><b>${n}</b></div>`).join("") +
+    `<p class="nota">${div.length} divergências no período. Um motivo que se repete vira ajuste na regra.</p>`;
+}
+
+function aba(qual) {
+  $("adv").classList.toggle("hidden", qual !== "adv"); $("pai").classList.toggle("hidden", qual !== "pai");
+  $("t-adv").classList.toggle("on", qual === "adv"); $("t-pai").classList.toggle("on", qual === "pai");
+  if (qual === "pai") painel();
+}
+$("t-adv").onclick = () => aba("adv"); $("t-pai").onclick = () => aba("pai");
+iniciar();
+</script>
+</body>
+</html>

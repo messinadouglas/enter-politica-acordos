@@ -1,6 +1,14 @@
 # Documentação e Apresentação
 
-Coloque aqui os artefatos de entrega da sua equipe.
+| Arquivo | O que tem |
+|---|---|
+| [`presentation.md`](presentation.md) | Apresentação (até 15 min): dados, política, impacto, app, monitoramento, limitações |
+| [`arquitetura.md`](arquitetura.md) | Como as peças se ligam, da demo à produção |
+| [`roteiro_video.md`](roteiro_video.md) | Roteiro do vídeo demo de 2 minutos |
+
+---
+
+*Abaixo, as orientações originais do desafio.*
 
 ## Entregáveis esperados
 
