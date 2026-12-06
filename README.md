@@ -1,3 +1,13 @@
+# Política de acordos com IA · Banco UFMG
+
+Solução individual de **Douglas Messina** para o desafio *Enter AI Challenge* (Hackathon UFMG 2026): decidir, em processos de empréstimo não reconhecido, quando o banco deve propor acordo, quanto oferecer e como monitorar se a política funciona.
+
+> 🚧 **Em construção.** A análise está em [`src/analise_politica.ipynb`](src/analise_politica.ipynb). Os dados do desafio não estão neste repositório.
+
+---
+
+*Abaixo, o enunciado original do desafio.*
+
 # HACKATHON UFMG 2026 — Enter AI Challenge
 
 **17 e 18 de Abril de 2026**
