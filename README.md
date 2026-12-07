@@ -20,7 +20,7 @@ Solução individual de **Douglas Messina** para o desafio *Enter AI Challenge* 
 
 **App no ar:** https://messinadouglas.github.io/enter-politica-acordos/app/ · **Rodar localmente:** `python3 -m http.server 8767 --directory app` e abra http://localhost:8767. O painel usa decisões simuladas.
 
-**Vídeo demo:** *(link a adicionar)*
+**Vídeo demo (2 min):** https://youtu.be/AMUwlU2x7VI
 
 Os dados do desafio não estão neste repositório (ver `data/README.md`).
 
